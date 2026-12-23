@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Favourite Human ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #e8d5ff, #ffe9d6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    text-align: center;
+    color: #743b60;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 30px 22px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 15px 40px #b77ba955;
+    z-index: 2;
+    margin: 25px 0;
+    position: relative;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+.bear {
+    font-size: 85px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+p {
+    line-height: 1.7;
+}
+
+button {
+    border: none;
+    background: #ff77a9;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-size: 16px;
+    margin: 9px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff4f91;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 17px;
+    min-height: 65px;
+    color: #b64d83;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.small {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FULL SCREEN HUG EMOJI RAIN */
+
+.hug-emoji {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    top: -80px;
+    animation: hugRain linear forwards;
+    user-select: none;
+}
+
+@keyframes hugRain {
+    0% {
+        transform: translateY(-10vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(115vh) rotate(720deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* HUG OVERLAY */
+
+.hug-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 182, 210, 0.35);
+    backdrop-filter: blur(3px);
+    pointer-events: none;
+    animation: overlayFade 4s forwards;
+}
+
+.hug-text {
+    font-size: 35px;
+    font-weight: bold;
+    color: #d63384;
+    text-shadow: 2px 2px white;
+    animation: hugPop 1s infinite alternate;
+    padding: 20px;
+}
+
+@keyframes hugPop {
+    from {
+        transform: scale(0.9);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes overlayFade {
+    0%, 75% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .hug-text {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 25px 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="bear">🧸❤️</div>
+
+    <h1>Hey, My Favourite Human!</h1>
+
+    <p>
+        First of all, take a deep breath. 🥺
+        <br><br>
+
+        Gele Sagle Khadyat Including me
+        (👉👈🥺🥺)
+
+        <br><br>
+
+        <b>You didn't do anything wrong.</b>
+        I was a bit jealous 😶🙇
+
+        <br><br>
+
+        I wish I could teleport right now
+        and give you the biggest hug
+        vo bhi usko dhakka marke 😃🙂. 🫂
+    </p>
+
+    <h3>Choose your happiness medicine 💊</h3>
+
+    <button type="button" onclick="love()">
+        ❤️ Love Dose
+    </button>
+
+    <button type="button" onclick="joke()">
+        😂 Dad Joke
+    </button>
+
+    <button type="button" onclick="hug()">
+        🫂 Virtual Hug
+    </button>
+
+    <div id="message">
+        Waiting for your smile... 🥹
+    </div>
+
+    <br>
+
+    <p>One last thing...</p>
+
+    <h3>You're my favourite notification. 💗</h3>
+
+    <p class="small">
+        Made with unlimited love, just for you.
+        <br>
+        From your annoying human ❤️
+    </p>
+
+</div>
+
+<script>
+
+/* MEDICAL AND FUNNY DAD JOKES */
+
+const jokes = [
+
+    "Why don't eggs tell jokes? Because they might crack up! 🥚😂",
+
+    "What do you call a sleeping dinosaur? A dino-snore! 🦖",
+
+    "What do you call a doctor who fixes websites? A URL-ologist! 😭",
+
+    "Why did the patient bring a ladder to the hospital? Because they heard the doctor was taking them to the next level! 🪜",
+
+    "What is a surgeon's favourite game? Operation! 🏥",
+
+    "Why are medical students always tired? They have too many patients to deal with! 😭"
+
+];
+
+
+/* LOVE MESSAGES */
+
+const loveMessages = [
+
+    "Reminder: You are precious. Never forget that. ❤️",
+
+    "If happiness had a face, it would be yours. 🥹",
+
+    "I am always on your team. No matter what. 💗",
+
+    "You deserve kindness, respect and unlimited hugs. 🫂",
+
+    "Distance is temporary. My love for you isn't. ❤️",
+
+    "If I could choose one notification to receive forever, it would be yours. 🥺",
+
+    "You are my favourite person and my favourite problem. 😭❤️",
+
+    "Just a reminder that someone is smiling because of you. 💗",
+
+    "Your smile deserves its own national holiday. 🥹",
+
+    "I hope today gives you a thousand reasons to smile. ❤️"
+
+];
+
+
+/* DAD JOKE BUTTON */
+
+function joke() {
+
+    const random = Math.floor(Math.random() * jokes.length);
+
+    document.getElementById("message").innerText =
+        jokes[random];
+
+}
+
+
+/* LOVE DOSE BUTTON */
+
+function love() {
+
+    const random = Math.floor(Math.random() * loveMessages.length);
+
+    document.getElementById("message").innerText =
+        loveMessages[random];
+
+    createHearts();
+
+}
+
+
+/* VIRTUAL HUG BUTTON */
+
+function hug() {
+
+    document.getElementById("message").innerText =
+        "🫂🫂🫂 SENDING INFINITE HUGS!!! ❤️❤️❤️";
+
+    // Create full-screen message
+
+    const overlay = document.createElement("div");
+
+    overlay.className = "hug-overlay";
+
+    overlay.innerHTML =
+        '<div class="hug-text">🫂 BIGGEST HUG EVER!!! ❤️<br><br>🤗💗🤗<br><br>YOU ARE LOVED!!! 🥹</div>';
+
+    document.body.appendChild(overlay);
+
+    setTimeout(() => {
+        overlay.remove();
+    }, 4000);
+
+
+    // Emoji collection
+
+    const emojis = [
+
+        "🫂",
+        "❤️",
+        "💕",
+        "💗",
+        "💖",
+        "🩷",
+        "🤗",
+        "🥰",
+        "🧸",
+        "💞",
+        "😘",
+        "💓",
+        "💝",
+        "🫶"
+
+    ];
+
+
+    // 150 flying emojis across the screen
+
+    for (let i = 0; i < 150; i++) {
+
+        const emoji = document.createElement("div");
+
+        emoji.className = "hug-emoji";
+
+        emoji.innerText =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        emoji.style.left = Math.random() * 100 + "vw";
+
+        emoji.style.fontSize =
+            (20 + Math.random() * 45) + "px";
+
+        emoji.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        emoji.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(() => {
+            emoji.remove();
+        }, 8000);
+
+    }
+
+    createHearts();
+
+}
+
+
+/* LOVE HEART ANIMATION */
+
+function createHearts() {
+
+    for (let i = 0; i < 20; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = [
+            "❤️",
+            "💗",
+            "💕",
+            "💖",
+            "🩷"
+        ][Math.floor(Math.random() * 5)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+
+    }
+
+}
+
+
+/* BACKGROUND FLOATING HEARTS */
+
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "💕";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize = "20px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+
+}, 700);
+
+</script>
+
+</body>
+</html>
